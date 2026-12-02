@@ -42,62 +42,7 @@
       line-height: 1.45;
       font-size: 12.5px;
       -webkit-font-smoothing: antialiased;
-      padding: 24px 20px 80px;
-    }
-
-    /* 상단 액션바 */
-    .toolbar {
-      max-width: 1280px;
-      width: 100%;
-      margin: 0 auto 18px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: #1e293b;
-      color: #fff;
-      padding: 12px 24px;
-      border-radius: 10px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-    }
-
-    .toolbar-title {
-      font-size: 14px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .toolbar-badge {
-      background: rgba(59, 113, 202, 0.25);
-      border: 1px solid rgba(59, 113, 202, 0.6);
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 11.5px;
-      color: #93c5fd;
-      font-weight: 600;
-    }
-
-    .btn-print {
-      background: var(--blue);
-      color: #fff;
-      border: none;
-      padding: 9px 20px;
-      border-radius: 8px;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      transition: background 0.2s, transform 0.1s;
-    }
-
-    .btn-print:hover {
-      background: #2563eb;
-      transform: translateY(-1px);
+      padding: 36px 20px 80px;
     }
 
     /* 가로 와이드 슬라이드 규격 (화면: 1280px × 800px / 인쇄: A4 Landscape 297mm × 210mm) */
@@ -915,7 +860,7 @@
         print-color-adjust: exact !important;
       }
 
-      .toolbar, .lightbox-modal, .zoom-hint {
+      .lightbox-modal, .zoom-hint {
         display: none !important;
       }
 
@@ -971,15 +916,6 @@
   </style>
 </head>
 <body>
-
-  <!-- 상단 액션바 -->
-  <div class="toolbar">
-    <div class="toolbar-title">
-      <span>이용욱 포트폴리오 (와이드 가로 슬라이드형 · 총 5페이지)</span>
-      <span class="toolbar-badge">A4 Landscape 규격 · 스크린샷 100% 무자름 고화질 출력</span>
-    </div>
-    <button class="btn-print" onclick="window.print()">PDF 다운로드 / 인쇄 (Ctrl+P)</button>
-  </div>
 
   <!-- =====================================================================
        PAGE 1 : 프로필 + 기술 스택 (슬라이드 1:1 완벽 반영) + 프로젝트 요약
