@@ -1,0 +1,1840 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>이용욱 (LEE YONG UK) - 백엔드 개발자 포트폴리오</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --paper: #ffffff;
+      --surface: #f8fafc;
+      --ink: #0f172a;
+      --ink-sub: #334155;
+      --ink-muted: #64748b;
+      --line: #e2e8f0;
+      --blue: #3b71ca;
+      --blue-dark: #1e40af;
+      --blue-soft: #eff6ff;
+      --blue-border: #bfdbfe;
+      --emerald: #059669;
+      --emerald-soft: #ecfdf5;
+      --emerald-border: #a7f3d0;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --amber-border: #fde68a;
+      --rose: #e11d48;
+      --rose-soft: #fff1f2;
+      --rose-border: #fecdd3;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.45;
+      font-size: 12.5px;
+      -webkit-font-smoothing: antialiased;
+      padding: 24px 20px 80px;
+    }
+
+    /* 상단 액션바 */
+    .toolbar {
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #1e293b;
+      color: #fff;
+      padding: 12px 24px;
+      border-radius: 10px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .toolbar-title {
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .toolbar-badge {
+      background: rgba(59, 113, 202, 0.25);
+      border: 1px solid rgba(59, 113, 202, 0.6);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      color: #93c5fd;
+      font-weight: 600;
+    }
+
+    .btn-print {
+      background: var(--blue);
+      color: #fff;
+      border: none;
+      padding: 9px 20px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .btn-print:hover {
+      background: #2563eb;
+      transform: translateY(-1px);
+    }
+
+    /* 가로 와이드 슬라이드 규격 (화면: 1280px × 800px / 인쇄: A4 Landscape 297mm × 210mm) */
+    .page {
+      width: 1280px;
+      max-width: 100%;
+      height: 800px;
+      min-height: 800px;
+      max-height: 800px;
+      margin: 0 auto 30px;
+      background: var(--paper);
+      border-radius: 12px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-sizing: border-box;
+      position: relative;
+    }
+
+    /* 상단 컬러 바 (레퍼런스 슬라이드 스타일) */
+    .top-bar {
+      height: 10px;
+      background: var(--blue);
+      width: 100%;
+      flex-shrink: 0;
+    }
+
+    .top-bar.book {
+      background: #4f46e5;
+    }
+
+    .page-body {
+      padding: 24px 32px 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      overflow: hidden;
+    }
+
+    /* 프로필 헤더 */
+    .profile-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--line);
+    }
+
+    .profile-role {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--blue);
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 3px;
+    }
+
+    .profile-name {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.5px;
+    }
+
+    .profile-name span {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      margin-left: 10px;
+    }
+
+    .profile-sub {
+      font-size: 12.5px;
+      color: var(--ink-sub);
+      margin-top: 3px;
+    }
+
+    .profile-contact {
+      display: flex;
+      gap: 20px;
+      font-size: 12px;
+      color: var(--ink-sub);
+      background: var(--surface);
+      padding: 9px 18px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+    }
+
+    .profile-contact div {
+      display: flex;
+      gap: 6px;
+    }
+
+    .profile-contact strong {
+      color: var(--blue);
+    }
+
+    .profile-contact a {
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    /* =====================================================================
+       PAGE 1 : 기술 스택 (공유해주신 슬라이드와 1:1 완벽 일치)
+       ===================================================================== */
+    .section-split {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 22px;
+      display: grid;
+      grid-template-columns: 130px 1fr;
+      gap: 26px;
+      align-items: center;
+    }
+
+    .split-left {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 6px;
+    }
+
+    .split-left-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--blue);
+      letter-spacing: -0.5px;
+      line-height: 1.2;
+    }
+
+    .split-left-sub {
+      font-size: 11px;
+      color: var(--ink-muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .split-right {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .skill-cat-group {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .skill-cat-header {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--blue);
+      padding-bottom: 2px;
+      border-bottom: 2px solid var(--blue);
+      display: inline-block;
+      width: fit-content;
+      min-width: 95px;
+    }
+
+    .skill-items-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3px 20px;
+    }
+
+    .skill-item {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5px;
+    }
+
+    .skill-item-head {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .skill-logo {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+      padding: 2px;
+    }
+
+    .skill-logo svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .skill-item-desc {
+      font-size: 11px;
+      color: var(--ink-sub);
+      padding-left: 11px;
+      position: relative;
+      line-height: 1.34;
+    }
+
+    .skill-item-desc::before {
+      content: "•";
+      position: absolute;
+      left: 1.5px;
+      top: 0;
+      color: #64748b;
+    }
+
+    /* Page 1 하단 프로젝트 요약 카드 2단 */
+    .proj-summary-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .proj-sum-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--blue);
+      border-radius: 10px;
+      padding: 11px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .proj-sum-card.book {
+      border-top-color: #4f46e5;
+    }
+
+    .proj-sum-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .proj-sum-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .proj-sum-sub {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .proj-sum-link {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--blue);
+      text-decoration: none;
+      background: var(--blue-soft);
+      padding: 3px 9px;
+      border-radius: 5px;
+      border: 1px solid var(--blue-border);
+    }
+
+    .proj-sum-card.book .proj-sum-link {
+      color: #4f46e5;
+      background: #ede9fe;
+      border-color: #c7d2fe;
+    }
+
+    .role-chips {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .role-chip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 3.5px 10px;
+      border-radius: 7px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-sub);
+      line-height: 1.32;
+    }
+
+    .role-chip-num {
+      background: var(--blue);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .proj-sum-card.book .role-chip-num {
+      background: #4f46e5;
+    }
+
+    /* =====================================================================
+       PAGES 2-5 : 와이드 가로 2단 레이아웃 (좌측 기술 + 우측 무자름 100% 뷰)
+       ===================================================================== */
+    .proj-header {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--blue);
+      border-radius: 9px;
+      padding: 10px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-shrink: 0;
+    }
+
+    .proj-header.book {
+      border-left-color: #4f46e5;
+    }
+
+    .proj-header-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .proj-header-desc {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .proj-header-meta {
+      text-align: right;
+      font-size: 11.5px;
+      color: var(--ink-sub);
+      flex-shrink: 0;
+      line-height: 1.5;
+    }
+
+    .proj-header-meta a {
+      color: var(--blue);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .landscape-grid {
+      display: grid;
+      grid-template-columns: 460px 1fr;
+      gap: 18px;
+      align-items: stretch;
+      flex: 1;
+      min-height: 0;
+    }
+
+    /* 좌측 기술 상세 컬럼 */
+    .tech-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 0;
+      justify-content: space-between;
+    }
+
+    .metric-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .metric-card {
+      background: var(--blue-soft);
+      border: 1px solid var(--blue-border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 2px;
+    }
+
+    .metric-card.emerald {
+      background: var(--emerald-soft);
+      border-color: var(--emerald-border);
+    }
+
+    .metric-card.amber {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+    }
+
+    .metric-val {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--blue-dark);
+      line-height: 1.2;
+    }
+
+    .metric-card.emerald .metric-val { color: var(--emerald); }
+    .metric-card.amber .metric-val { color: var(--amber); }
+
+    .metric-label {
+      font-size: 10.5px;
+      color: var(--ink-sub);
+      font-weight: 600;
+      line-height: 1.32;
+    }
+
+    .feature-spec-card {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      flex: 1;
+      box-shadow: 0 2px 7px rgba(15, 23, 42, 0.03);
+    }
+
+    .feature-spec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .work-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--blue);
+      background: var(--blue-soft);
+      border: 1px solid var(--blue-border);
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .work-badge.sec {
+      color: var(--rose);
+      background: var(--rose-soft);
+      border-color: var(--rose-border);
+    }
+
+    .work-badge.perf {
+      color: var(--emerald);
+      background: var(--emerald-soft);
+      border-color: var(--emerald-border);
+    }
+
+    .feature-spec-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .work-file {
+      font-family: "Consolas", monospace;
+      font-size: 10.5px;
+      color: var(--ink-muted);
+    }
+
+    .flow-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin: 2px 0;
+    }
+
+    .flow-node {
+      background: var(--surface);
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 3.5px 8px;
+      font-size: 10.8px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .flow-node.highlight {
+      background: var(--blue-soft);
+      border-color: var(--blue-border);
+      color: var(--blue-dark);
+    }
+
+    .flow-node.ok {
+      background: var(--emerald-soft);
+      border-color: var(--emerald-border);
+      color: var(--emerald);
+    }
+
+    .flow-node.warn {
+      background: var(--rose-soft);
+      border-color: var(--rose-border);
+      color: var(--rose);
+    }
+
+    .flow-arr {
+      color: #94a3b8;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    ul.short-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    ul.short-list li {
+      font-size: 11.5px;
+      color: var(--ink-sub);
+      padding-left: 12px;
+      position: relative;
+      line-height: 1.42;
+    }
+
+    ul.short-list li::before {
+      content: "•";
+      position: absolute;
+      left: 1.5px;
+      color: var(--blue);
+      font-weight: 900;
+    }
+
+    ul.short-list li strong {
+      color: var(--ink);
+    }
+
+    code.k {
+      font-family: "Consolas", monospace;
+      font-size: 10.5px;
+      background: #f1f5f9;
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: #0f172a;
+      border: 1px solid #e2e8f0;
+    }
+
+    /* 우측 브라우저 쇼케이스 컬럼 (무자름 원본 비율 100% 보존) */
+    .showcase-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 0;
+      height: 615px;
+      max-height: 615px;
+      justify-content: space-between;
+    }
+
+    .browser-box {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #ffffff;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+      display: flex;
+      flex-direction: column;
+      height: 300px;
+      max-height: 300px;
+      min-height: 300px;
+      flex-shrink: 0;
+    }
+
+    .browser-bar {
+      background: #f1f5f9;
+      padding: 4px 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border-bottom: 1px solid #e2e8f0;
+      flex-shrink: 0;
+    }
+
+    .browser-circles {
+      display: flex;
+      gap: 3.5px;
+    }
+
+    .browser-circle {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+    }
+    .browser-circle.r { background: #ef4444; }
+    .browser-circle.y { background: #f59e0b; }
+    .browser-circle.g { background: #10b981; }
+
+    .browser-url {
+      background: #ffffff;
+      border-radius: 3px;
+      padding: 2px 8px;
+      font-size: 9.5px;
+      font-family: 'Consolas', monospace;
+      color: #64748b;
+      flex: 1;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      border: 1px solid #e2e8f0;
+    }
+
+    /* 핵심: object-fit: contain 으로 사진의 어떤 영역도 잘리지 않고 100% 온전하게 노출 */
+    .browser-img-wrap {
+      position: relative;
+      width: 100%;
+      height: 246px;
+      min-height: 246px;
+      max-height: 246px;
+      background: #f8fafc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      cursor: zoom-in;
+    }
+
+    .browser-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain !important;
+      object-position: center;
+      display: block;
+      transition: transform 0.2s ease;
+    }
+
+    .browser-img-wrap:hover img {
+      transform: scale(1.02);
+    }
+
+    .zoom-hint {
+      position: absolute;
+      top: 6px;
+      right: 8px;
+      background: rgba(15, 23, 42, 0.78);
+      color: #fff;
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+      pointer-events: none;
+      backdrop-filter: blur(4px);
+    }
+
+    .browser-caption {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--ink-sub);
+      background: #f8fafc;
+      padding: 5px 12px;
+      border-top: 1px solid #e2e8f0;
+      flex-shrink: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* 하단 푸터 */
+    .page-footer {
+      padding: 6px 32px 8px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      font-size: 10.5px;
+      color: var(--ink-muted);
+      flex-shrink: 0;
+    }
+
+    /* =====================================================================
+       라이트박스 모달 스타일 (사진 클릭 시 고화질 전체 확대 뷰어)
+       ===================================================================== */
+    .lightbox-modal {
+      display: none;
+      position: fixed;
+      z-index: 99999;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.88);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      opacity: 0;
+      transition: opacity 0.2s ease-in-out;
+    }
+
+    .lightbox-modal.active {
+      display: flex;
+      opacity: 1;
+    }
+
+    .lightbox-content {
+      position: relative;
+      max-width: 95vw;
+      max-height: 94vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: #ffffff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      animation: lightboxPop 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes lightboxPop {
+      from { transform: scale(0.94); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .lightbox-img-wrap {
+      max-height: 85vh;
+      overflow: auto;
+      background: #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox-img {
+      max-width: 92vw;
+      max-height: 82vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .lightbox-caption {
+      width: 100%;
+      padding: 10px 18px;
+      background: #ffffff;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      box-sizing: border-box;
+    }
+
+    .lightbox-caption-text {
+      font-size: 13px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .lightbox-caption-hint {
+      font-size: 10.5px;
+      color: #64748b;
+      font-weight: 600;
+      background: #f1f5f9;
+      padding: 3px 8px;
+      border-radius: 5px;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(15, 23, 42, 0.7);
+      color: #ffffff;
+      border: none;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      z-index: 10;
+    }
+    .lightbox-close:hover {
+      background: rgba(225, 29, 72, 0.9);
+      transform: scale(1.08);
+    }
+
+    /* A4 가로 인쇄 최적화 (297mm × 210mm) */
+    @media print {
+      @page {
+        size: A4 landscape;
+        margin: 0;
+      }
+
+      body {
+        background: #fff !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .toolbar, .lightbox-modal, .zoom-hint {
+        display: none !important;
+      }
+
+      .page {
+        width: 297mm !important;
+        height: 210mm !important;
+        min-height: 210mm !important;
+        max-height: 210mm !important;
+        margin: 0 !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        page-break-after: always !important;
+        break-after: page !important;
+        overflow: hidden !important;
+      }
+
+      .page:last-child {
+        page-break-after: auto !important;
+        break-after: auto !important;
+      }
+
+      .page-body {
+        padding: 6mm 10mm 4mm !important;
+        gap: 8px !important;
+      }
+
+      .landscape-grid {
+        grid-template-columns: 430px 1fr !important;
+        gap: 12px !important;
+      }
+
+      .showcase-col {
+        height: 550px !important;
+        max-height: 550px !important;
+      }
+
+      .browser-box {
+        height: 268px !important;
+        max-height: 268px !important;
+        min-height: 268px !important;
+      }
+
+      .browser-img-wrap {
+        height: 216px !important;
+        min-height: 216px !important;
+        max-height: 216px !important;
+      }
+
+      .page-footer {
+        padding: 4px 10mm 5px !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 상단 액션바 -->
+  <div class="toolbar">
+    <div class="toolbar-title">
+      <span>이용욱 포트폴리오 (와이드 가로 슬라이드형 · 총 5페이지)</span>
+      <span class="toolbar-badge">A4 Landscape 규격 · 스크린샷 100% 무자름 고화질 출력</span>
+    </div>
+    <button class="btn-print" onclick="window.print()">PDF 다운로드 / 인쇄 (Ctrl+P)</button>
+  </div>
+
+  <!-- =====================================================================
+       PAGE 1 : 프로필 + 기술 스택 (슬라이드 1:1 완벽 반영) + 프로젝트 요약
+       ===================================================================== -->
+  <section class="page">
+    <div>
+      <div class="top-bar"></div>
+      <div class="page-body">
+
+        <!-- 1. 프로필 헤더 -->
+        <div class="profile-box">
+          <div>
+            <div class="profile-role">BACKEND DEVELOPER PORTFOLIO</div>
+            <h1 class="profile-name">이용욱<span>LEE YONG UK</span></h1>
+            <p class="profile-sub">Java · Spring 기반 백엔드 API 설계 및 웹 보안(OWASP) 엔지니어링</p>
+          </div>
+          <div class="profile-contact">
+            <div><strong>Phone</strong><span>010-9250-5173</span></div>
+            <div><strong>Email</strong><span>dldyddnr2003@gmail.com</span></div>
+            <div><strong>GitHub</strong><a href="https://github.com/AKED2134" target="_blank">https://github.com/AKED2134</a></div>
+          </div>
+        </div>
+
+        <!-- 2. 기술 스택 (공유해주신 슬라이드와 1:1 동일한 카테고리/아이콘/불릿 구성) -->
+        <div class="section-split">
+          <div class="split-left">
+            <svg viewBox="0 0 48 48" width="42" height="42" fill="none">
+              <rect x="4" y="6" width="40" height="28" rx="3" fill="#334155" stroke="#94a3b8" stroke-width="2"/>
+              <rect x="7" y="9" width="34" height="22" rx="1" fill="#1e293b"/>
+              <path d="M18 34h12l2 6H16l2-6z" fill="#94a3b8"/>
+              <rect x="13" y="40" width="22" height="2.5" rx="1.2" fill="#64748b"/>
+            </svg>
+            <div class="split-left-title">기술 스택</div>
+            <div class="split-left-sub">Tech Stack</div>
+          </div>
+
+          <div class="split-right">
+            <!-- 1. Language -->
+            <div class="skill-cat-group">
+              <div class="skill-cat-header">Language</div>
+              <div class="skill-items-grid">
+                <div class="skill-item">
+                  <div class="skill-item-head">
+                    <span class="skill-logo">
+                      <svg viewBox="0 0 24 24">
+                        <path fill="#007396" d="M8.85 16.56c-.77.44.48.94 2.13 1.04 1.66.1 3.74-.14 4.86-.53 0 0 .54.39 1.3.68-4.63 1.98-10.48-.11-8.29-1.19zm-.56-2.55c-.86.64.45 1.15 2.41 1.32 1.8.16 4.24-.09 5.39-.59 0 0 .32.33.83.51-4.78 1.4-10.1.12-8.63-1.24z"/>
+                        <path fill="#E76F00" d="M13.5 9.65c1.12 1.29-.29 2.45-.29 2.45s2.86-1.48 1.55-3.33c-1.23-1.73-2.17-2.59 2.93-5.55 0 0-8.01 2-4.19 6.43z"/>
+                        <path fill="#007396" d="M18.18 18.21s.66.54-.73.96c-2.64.8-11.01 1.04-13.33.03-.83-.36.73-.86 1.22-.97.51-.11.8-.09.8-.09-.92-.65-5.96 1.28-2.56 1.83 9.29 1.51 16.95-.68 14.6-1.76z"/>
+                        <path fill="#E76F00" d="M14.72 1.82s2.42 2.42-2.29 6.14c-3.77 2.98-.86 4.68 0 6.62-2.2-1.98-3.81-3.73-2.73-5.35 1.59-2.39 6-3.55 5.02-7.41z"/>
+                      </svg>
+                    </span>
+                    <span>Java</span>
+                  </div>
+                  <div class="skill-item-desc">Java 17·21 기반 서비스 로직, Stream·예외 처리</div>
+                </div>
+
+                <div class="skill-item">
+                  <div class="skill-item-head">
+                    <span class="skill-logo">
+                      <svg viewBox="0 0 24 24">
+                        <rect width="24" height="24" rx="3" fill="#F7DF1E"/>
+                        <path fill="#000" d="M11 16.5c0 1.5-.9 2.2-2.2 2.2-1.2 0-1.8-.6-2.2-1.3l1.3-.8c.2.4.5.7.9.7.5 0 .7-.2.7-.8v-5.5h1.5v5.5zm4.5 2.2c-1.4 0-2.4-.7-2.9-1.6l1.3-.8c.3.5.7.9 1.6.9.7 0 1.1-.3 1.1-.8 0-.6-.5-.8-1.2-1.1l-.5-.2c-1.3-.6-2.1-1.3-2.1-2.6 0-1.4 1.1-2.3 2.6-2.3 1.2 0 1.9.4 2.5 1.4l-1.3.8c-.3-.5-.6-.7-1.2-.7-.6 0-.9.3-.9.7 0 .5.4.8 1.1 1l.5.2c1.4.6 2.3 1.3 2.3 2.7 0 1.6-1.3 2.4-2.9 2.4z"/>
+                      </svg>
+                    </span>
+                    <span>JavaScript</span>
+                  </div>
+                  <div class="skill-item-desc">동적 UI, AJAX 비동기 통신 및 REST API 연동</div>
+                </div>
+
+                <div class="skill-item">
+                  <div class="skill-item-head">
+                    <span class="skill-logo">
+                      <svg viewBox="0 0 24 24">
+                        <path fill="#3776AB" d="M11.9 2C7.6 2 8 3.9 8 3.9v2h4v.6H5.5S2 6.1 2 10.6s3 4.3 3 4.3h1.8v-2.1s-.1-3 2.9-3h4.9s2.7.1 2.7-2.6V4.6S17.7 2 11.9 2zm-2.3 1.5a.8.8 0 1 1 0 1.6.8.8 0 0 1 0-1.6z"/>
+                        <path fill="#FFD43B" d="M12.1 22c4.3 0 3.9-1.9 3.9-1.9v-2h-4v-.6h6.5S22 17.9 22 13.4s-3-4.3-3-4.3h-1.8v2.1s.1 3-2.9 3H9.4s-2.7-.1-2.7 2.6v2.6S6.3 22 12.1 22zm2.3-1.5a.8.8 0 1 1 0-1.6.8.8 0 0 1 0 1.6z"/>
+                      </svg>
+                    </span>
+                    <span>Python</span>
+                  </div>
+                  <div class="skill-item-desc">보안 코드 검증 및 Turnstile 봇 방어 PoC</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2. Back-end -->
+            <div class="skill-cat-group">
+              <div class="skill-cat-header">Back-end</div>
+              <div class="skill-items-grid">
+                <div class="skill-item">
+                  <div class="skill-item-head">
+                    <span class="skill-logo">
+                      <svg viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="10.5" fill="#6DB33F"/>
+                        <path fill="#fff" d="M17.2 7.5c-.3 1.2-1.2 2.2-2.6 2.7-1.9.7-4.1.6-5.7 1.9-1.1.9-1.6 2.4-1.2 3.8.2-.9.9-1.8 2-2.3 1.7-.8 3.9-.6 5.6-1.6 1.5-.9 2.3-2.6 1.9-4.5zM8.5 16.8c1.6 1.3 4.1 1.5 6.2.6 2-.9 3.4-2.9 3.5-5.1-.5 1.6-1.8 3-3.6 3.7-2.1.8-4.4.5-6.1.8z"/>
+                      </svg>
+                    </span>
+                    <span>Spring Boot · MVC</span>
+                  </div>
+                  <div class="skill-item-desc">REST API 설계, DI·트랜잭션, SSE·WebSocket</div>
+                </div>
+
+                <div class="skill-item">
+                  <div class="skill-item-head">
+                    <span class="skill-logo">
+                      <svg viewBox="0 0 24 24">
+                        <path fill="#6DB33F" d="M12 2L4 5.5v6c0 5.3 3.4 10.2 8 11.5 4.6-1.3 8-6.2 8-11.5v-6L12 2z"/>
+                        <path fill="#fff" d="M12 5.2l5 2.2v4.1c0 3.6-2.2 7-5 8.1-2.8-1.1-5-4.5-5-8.1V7.4l5-2.2zm-1 9.3l4.2-4.2-1.1-1.1-3.1 3.1-1.6-1.6-1.1 1.1 2.7 2.7z"/>
+                      </svg>
+                    </span>
+                    <span>Spring Security</span>
+                  </div>
+                  <div class="skill-item-desc">역할 인가 제어, Rate Limit·CRLF 2중 방어</div>
+                </div>
+
+                <div class="skill-item">
+                  <div class="skill-item-head">
+                    <span class="skill-logo">
+                      <svg viewBox="0 0 24 24">
+                        <polygon points="12,2 20,7 20,17 12,22 4,17 4,7" fill="#334155"/>
+                        <circle cx="9" cy="10" r="2" fill="#fff"/>
+                        <circle cx="15" cy="14" r="2" fill="#38bdf8"/>
+                        <path d="M9 10L15 14" stroke="#fff" stroke-width="1.8"/>
+                      </svg>
+                    </span>
+                    <span>MyBatis · Spring JDBC</span>
+                  </div>
+                  <div class="skill-item-desc">XML·어노테이션 동적 SQL, N+1 917회 → 7회</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3. Front-end / DB -->
+            <div class="skill-cat-group">
+              <div class="skill-cat-header">Front-end / DB</div>
+              <div class="skill-items-grid">
+                <div class="skill-item">
+                  <div class="skill-item-head">
+                    <span class="skill-logo">
+                      <svg viewBox="0 0 24 24">
+                        <path fill="#41B883" d="M2 3h4l6 10.4L18 3h4L12 20.5 2 3z"/>
+                        <path fill="#35495E" d="M6 3h3.6L12 7.2 14.4 3H18l-6 10.5L6 3z"/>
+                      </svg>
+                    </span>
+                    <span>Vue.js · HTML5/CSS</span>
+                  </div>
+                  <div class="skill-item-desc">Vue 3·Pinia 상태 관리, 반응형 컴포넌트 UI</div>
+                </div>
+
+                <div class="skill-item">
+                  <div class="skill-item-head">
+                    <span class="skill-logo">
+                      <svg viewBox="0 0 24 24">
+                        <rect width="24" height="24" rx="4" fill="#F8FAFC"/>
+                        <path fill="#E34F26" d="M8.5 7.5L4 12l4.5 4.5 1.3-1.3L6.6 12l3.2-3.2z"/>
+                        <path fill="#2563EB" d="M15.5 7.5L20 12l-4.5 4.5-1.3-1.3L17.4 12l-3.2-3.2z"/>
+                        <path fill="#64748B" d="M13.2 6.5h1.6l-4 11H9.2z"/>
+                      </svg>
+                    </span>
+                    <span>JSP · Servlet</span>
+                  </div>
+                  <div class="skill-item-desc">JSTL 동적 페이지, Apache Tomcat 서버 연동</div>
+                </div>
+
+                <div class="skill-item">
+                  <div class="skill-item-head">
+                    <span class="skill-logo">
+                      <svg viewBox="0 0 24 24">
+                        <ellipse cx="12" cy="6.5" rx="7.5" ry="3" fill="#00758F"/>
+                        <path fill="#00758F" d="M4.5 6.5v5c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-5c0 1.7-3.4 3-7.5 3s-7.5-1.3-7.5-3z"/>
+                        <path fill="#F29111" d="M4.5 12.5v5c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-5c0 1.7-3.4 3-7.5 3s-7.5-1.3-7.5-3z"/>
+                      </svg>
+                    </span>
+                    <span>MySQL · Oracle · H2</span>
+                  </div>
+                  <div class="skill-item-desc">ERD(25개 테이블) 모델링 및 데이터 무결성 관리</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 4. Infra / Security -->
+            <div class="skill-cat-group">
+              <div class="skill-cat-header">Infra / Security</div>
+              <div class="skill-items-grid">
+                <div class="skill-item">
+                  <div class="skill-item-head">
+                    <span class="skill-logo">
+                      <svg viewBox="0 0 24 24">
+                        <path fill="#2496ED" d="M13 5h2.2v2.2H13V5zm-2.6 0h2.2v2.2h-2.2V5zM7.8 5H10v2.2H7.8V5zm5.2 2.6h2.2v2.2H13V7.6zm-2.6 0h2.2v2.2h-2.2V7.6zm-2.6 0H10v2.2H7.8V7.6zm-2.6 0h2.2v2.2H5.2V7.6zm10.4 0h2.2v2.2h-2.2V7.6zm4.9 1.9c-.5-.3-1.5-.4-2.3-.2-.1-.8-.6-1.5-1.2-2l-.4-.3-.3.4c-.4.6-.5 1.6-.1 2.3-.4.2-1.1.4-2 .4H2.7c-.3 1.7.2 3.9 1.4 5.4 1.2 1.4 3 2.1 5.4 2.1 5.1 0 8.9-2.4 10.7-6.7.7 0 2.2 0 3-1.4l.2-.4-.9-.6z"/>
+                      </svg>
+                    </span>
+                    <span>Docker</span>
+                  </div>
+                  <div class="skill-item-desc">컨테이너 기반 개발 환경 구축 및 서비스 배포</div>
+                </div>
+
+                <div class="skill-item">
+                  <div class="skill-item-head">
+                    <span class="skill-logo">
+                      <svg viewBox="0 0 24 24">
+                        <rect width="24" height="24" rx="4" fill="#232F3E"/>
+                        <path fill="#FF9900" d="M6 14.5c3.2 2 8.8 2 12 0 .4-.2.9.2.6.6-3.7 2.4-9.5 2.4-13.2 0-.3-.3.1-.8.6-.6z"/>
+                        <path fill="#FF9900" d="M18.2 14.8c.2-.3 1-.3 1.3 0 .4.4.2 1.2-.2 1.4-.4.2-1.3.1-1.3-.4 0-.4.1-.7.2-1z"/>
+                      </svg>
+                    </span>
+                    <span>AWS EC2 · Nginx</span>
+                  </div>
+                  <div class="skill-item-desc">리버스 프록시 구성, Cloudflare Turnstile 연동</div>
+                </div>
+
+                <div class="skill-item">
+                  <div class="skill-item-head">
+                    <span class="skill-logo">
+                      <svg viewBox="0 0 24 24">
+                        <path fill="#E11D48" d="M12 2L4.5 5.2v6.1c0 5 3.2 9.6 7.5 10.7 4.3-1.1 7.5-5.7 7.5-10.7V5.2L12 2z"/>
+                        <path fill="#fff" d="M11 7h2v6h-2zm0 8h2v2h-2z"/>
+                      </svg>
+                    </span>
+                    <span>WebGoat · Burp Suite</span>
+                  </div>
+                  <div class="skill-item-desc">웹 보안 취약점 실습 및 OWASP 방어 코드 적용</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 5. Tools -->
+            <div class="skill-cat-group">
+              <div class="skill-cat-header">Tools</div>
+              <div class="skill-items-grid">
+                <div class="skill-item">
+                  <div class="skill-item-head">
+                    <span class="skill-logo">
+                      <svg viewBox="0 0 24 24">
+                        <path fill="#181717" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.54 2.87 8.39 6.84 9.75.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.35 1.12 2.92.86.09-.67.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.72 0 0 .84-.28 2.75 1.05A9.36 9.36 0 0112 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.46.1 2.72.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.27 10.27 0 0022 12.26C22 6.58 17.52 2 12 2z"/>
+                      </svg>
+                    </span>
+                    <span>GitHub · GitLab Runner</span>
+                  </div>
+                  <div class="skill-item-desc">브랜치 협업, 경로 기반 CI/CD 및 Dependabot</div>
+                </div>
+
+                <div class="skill-item">
+                  <div class="skill-item-head">
+                    <span class="skill-logo">
+                      <svg viewBox="0 0 24 24">
+                        <path fill="#007ACC" d="M17.5 2L8.2 10.7 4.4 7.7 2.5 8.9l4.2 3.1-4.2 3.1 1.9 1.2 3.8-3 9.3 8.7 4-1.9V3.9L17.5 2zm0 5.3v9.4L11.6 12l5.9-4.7z"/>
+                      </svg>
+                    </span>
+                    <span>VS Code · Eclipse (STS)</span>
+                  </div>
+                  <div class="skill-item-desc">프론트·백엔드 개발, Spring Boot·Tomcat 디버깅</div>
+                </div>
+
+                <div class="skill-item">
+                  <div class="skill-item-head">
+                    <span class="skill-logo">
+                      <svg viewBox="0 0 24 24">
+                        <defs>
+                          <linearGradient id="agGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#3b82f6"/>
+                            <stop offset="100%" stop-color="#8b5cf6"/>
+                          </linearGradient>
+                        </defs>
+                        <path fill="url(#agGrad)" d="M12 2.5c.6 4.7 4.8 8.9 9.5 9.5-4.7.6-8.9 4.8-9.5 9.5-.6-4.7-4.8-8.9-9.5-9.5 4.7-.6 8.9-4.8 9.5-9.5z"/>
+                      </svg>
+                    </span>
+                    <span>Antigravity · Gemini</span>
+                  </div>
+                  <div class="skill-item-desc">AI 기반 코딩·ERD 설계 및 보안 테스트 코드 작성</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. 프로젝트 핵심 역할 요약 -->
+        <div class="proj-summary-grid">
+          <!-- Project 1 -->
+          <div class="proj-sum-card">
+            <div class="proj-sum-head">
+              <div>
+                <div class="proj-sum-title">Ice Cream Kiosk</div>
+                <div class="proj-sum-sub">아이스크림 키오스크 통합 관리 시스템 (Java 21 · Spring Boot · MySQL)</div>
+              </div>
+              <a href="https://github.com/warning1210/kiosk" target="_blank" class="proj-sum-link">warning1210/kiosk ↗</a>
+            </div>
+            <div class="role-chips">
+              <div class="role-chip"><span class="role-chip-num">1</span><span>지점 상품 관리 및 매출 통계 대시보드 REST API 설계·구현</span></div>
+              <div class="role-chip"><span class="role-chip-num">2</span><span>AI(Gemini) 프롬프팅 기반 초기 ERD 모델링 및 DB(25개 테이블) 구축</span></div>
+              <div class="role-chip"><span class="role-chip-num">3</span><span>Spring Security 인가 제어 및 무차별 대입 방어(Rate Limit) 적용</span></div>
+              <div class="role-chip"><span class="role-chip-num">4</span><span>로그 위조(CRLF Injection) 2중 방어로 백엔드 보안성 고도화</span></div>
+              <div class="role-chip"><span class="role-chip-num">5</span><span>Python 활용 봇(Bot) 방어 인증(Turnstile) 사전 검증(PoC) 진행</span></div>
+            </div>
+          </div>
+
+          <!-- Project 2 -->
+          <div class="proj-sum-card book">
+            <div class="proj-sum-head">
+              <div>
+                <div class="proj-sum-title">BOOK STORE</div>
+                <div class="proj-sum-sub">온라인 서점 플랫폼 (Java 17 · Spring MVC · JSP · H2 · Kakao API)</div>
+              </div>
+              <a href="https://github.com/zxcvbmn790-prog/BookStore" target="_blank" class="proj-sum-link">zxcvbmn790-prog/BookStore ↗</a>
+            </div>
+            <div class="role-chips">
+              <div class="role-chip"><span class="role-chip-num">1</span><span>비회원 쿠키(Cookie) 기반 장바구니 및 주문/결제 프로세스 구현</span></div>
+              <div class="role-chip"><span class="role-chip-num">2</span><span>ISBN 입력 시 카카오 Open API + AJAX 비동기 도서 정보 자동 입력·미리보기</span></div>
+              <div class="role-chip"><span class="role-chip-num">3</span><span>카카오 도서 검색 REST API 백엔드 연동 및 JSON 파싱 구현</span></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="page-footer">
+      <span>이용욱 (LEE YONG UK) · 백엔드 개발자 포트폴리오</span>
+      <span>Page 1 / 5</span>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       PAGE 2 : PROJECT 01 - Ice Cream Kiosk (지점 관리 및 실시간 주문 대시보드)
+       ===================================================================== -->
+  <section class="page">
+    <div>
+      <div class="top-bar"></div>
+      <div class="page-body">
+
+        <!-- 프로젝트 타이틀 -->
+        <div class="proj-header">
+          <div>
+            <div class="proj-header-title">Project 01. Ice Cream Kiosk (지점 관리 &amp; 실시간 대시보드)</div>
+            <div class="proj-header-desc">가맹점(지점) 상품 노출 토글, 5종 다차원 매출 통계 집계 및 실시간 주문(SSE) 처리 시스템</div>
+          </div>
+          <div class="proj-header-meta">
+            <div><strong>GitHub:</strong> <a href="https://github.com/warning1210/kiosk" target="_blank">warning1210/kiosk</a></div>
+            <div><strong>담당:</strong> 지점 상품/매출 백엔드 &amp; DB 구축</div>
+          </div>
+        </div>
+
+        <!-- 가로 2단 분할 레이아웃 -->
+        <div class="landscape-grid">
+          <!-- 좌측 기술 설명 -->
+          <div class="tech-col">
+            <!-- 핵심 지표 3열 -->
+            <div class="metric-row">
+              <div class="metric-card">
+                <div class="metric-val">917 → 7회</div>
+                <div class="metric-label">대시보드 N+1 쿼리 99.2% 감소<br />응답 속도 7.9s → 60ms 개선</div>
+              </div>
+              <div class="metric-card emerald">
+                <div class="metric-val">25 Tables</div>
+                <div class="metric-label">AI 프롬프팅 기반 3-Actor 통합<br />초기 ERD 정규화 및 단일 기준</div>
+              </div>
+              <div class="metric-card amber">
+                <div class="metric-val">실시간 SSE</div>
+                <div class="metric-label">가맹점 신규 주문 접수·조리<br />단방향 이벤트 스트림 연동</div>
+              </div>
+            </div>
+
+            <!-- 핵심 구현 명세 -->
+            <div class="feature-spec-card">
+              <div class="feature-spec-head">
+                <span class="work-badge">REST API · DB Modeling · 통계</span>
+                <span class="work-file">BranchProductService.java · BranchSalesMapper.java</span>
+              </div>
+              <div class="feature-spec-title">지점별 상품 노출 On/Off &amp; 다차원 매출 통계 단일 집계 API</div>
+
+              <div class="flow-bar">
+                <span class="flow-node">지점 상품 상태 토글</span>
+                <span class="flow-arr">→</span>
+                <span class="flow-node highlight">orElseGet 지연 생성 (Lazy Upsert)</span>
+                <span class="flow-arr">|</span>
+                <span class="flow-node">매출 조회</span>
+                <span class="flow-arr">→</span>
+                <span class="flow-node ok">5종 단일 응답</span>
+              </div>
+
+              <ul class="short-list">
+                <li><strong>지점별 상품 노출 On/Off 제어:</strong> 본사 등록 상품과 지점 판매 상태를 병합하며, 미설정 항목은 <code class="k">orElseGet</code>으로 지연 생성(Lazy Upsert)하여 불필요한 초기 DB row 생성 방지</li>
+                <li><strong>다차원 매출 통계 5종 단일 집계:</strong> 요약(총매출·주문수·객단가), 인기 맛 TOP10, 사이즈별(<code class="k">requires_flavor_selection=1</code> 분리), 시간대별·월별 추이 API 호출 최적화</li>
+                <li><strong>과거 데이터 정합성 보장:</strong> 상품명/가격 변경 시 기존 매출 내역 왜곡을 막기 위해 주문 시점의 스냅샷(<code class="k">product_name_snapshot</code>) 컬럼을 분리 설계</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- 우측 브라우저 쇼케이스 (무자름 100% 원본 비율 보존) -->
+          <div class="showcase-col">
+            <!-- 1. 지점 관리 대시보드 화면 -->
+            <div class="browser-box">
+              <div class="browser-bar">
+                <div class="browser-circles">
+                  <div class="browser-circle r"></div>
+                  <div class="browser-circle y"></div>
+                  <div class="browser-circle g"></div>
+                </div>
+                <div class="browser-url">http://localhost:5173/branch/dashboard (실시간 지점 관리 대시보드)</div>
+              </div>
+              <div class="browser-img-wrap">
+                <span class="zoom-hint">클릭하여 고화질 확대</span>
+                <img src="screenshots/kiosk_04_branch_dashboard.png" alt="지점 관리자 실시간 대시보드 구동 화면" />
+              </div>
+              <div class="browser-caption">
+                실제 지점 관리자 대시보드: 신규 주문(즉시 확인)·처리 중·오늘 완료 실시간 집계 카드 및 운영 사이드바
+              </div>
+            </div>
+
+            <!-- 2. 고객 키오스크 주문 화면 -->
+            <div class="browser-box">
+              <div class="browser-bar">
+                <div class="browser-circles">
+                  <div class="browser-circle r"></div>
+                  <div class="browser-circle y"></div>
+                  <div class="browser-circle g"></div>
+                </div>
+                <div class="browser-url">http://localhost:5173/kiosk/order (키오스크 매장/포장 메뉴 선택 화면)</div>
+              </div>
+              <div class="browser-img-wrap">
+                <span class="zoom-hint">클릭하여 고화질 확대</span>
+                <img src="screenshots/kiosk_02_product_menu.png" alt="키오스크 주문 도메인 화면" />
+              </div>
+              <div class="browser-caption">
+                고객 주문 키오스크 도메인: 아이스크림 사이즈(싱글·더블·쿼터·패밀리·핸드팩) 및 카테고리 렌더링
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="page-footer">
+      <span>이용욱 (LEE YONG UK) · Project 01: Ice Cream Kiosk (1/2)</span>
+      <span>Page 2 / 5</span>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       PAGE 3 : PROJECT 01 - Ice Cream Kiosk (3중 웹 보안 및 시스템 인가)
+       ===================================================================== -->
+  <section class="page">
+    <div>
+      <div class="top-bar"></div>
+      <div class="page-body">
+
+        <!-- 프로젝트 타이틀 -->
+        <div class="proj-header">
+          <div>
+            <div class="proj-header-title">Project 01. Ice Cream Kiosk (3중 웹 보안 &amp; 시스템 인가)</div>
+            <div class="proj-header-desc">Cloudflare Turnstile 봇 방어, 무차별 대입(Rate Limit) 차단, 로그 위조(CRLF) 2중 방어 구축</div>
+          </div>
+          <div class="proj-header-meta">
+            <div><strong>GitHub:</strong> <a href="https://github.com/warning1210/kiosk" target="_blank">warning1210/kiosk</a></div>
+            <div><strong>담당:</strong> 인증/인가 필터 및 웹 보안 아키텍처</div>
+          </div>
+        </div>
+
+        <!-- 가로 2단 분할 레이아웃 -->
+        <div class="landscape-grid">
+          <!-- 좌측 기술 설명 -->
+          <div class="tech-col">
+            <!-- 핵심 지표 3열 -->
+            <div class="metric-row">
+              <div class="metric-card">
+                <div class="metric-val">Turnstile 캡차</div>
+                <div class="metric-label">Python PoC 사전 검증 기반<br />1회용 토큰 연동 &amp; 60초 캐시</div>
+              </div>
+              <div class="metric-card emerald">
+                <div class="metric-val">Rate Limit (429)</div>
+                <div class="metric-label">IP당 5분 내 10회 실패 시<br />무차별 대입 즉시 차단</div>
+              </div>
+              <div class="metric-card amber">
+                <div class="metric-val">CRLF 2중 방어</div>
+                <div class="metric-label">코드 레벨 정제 + Logback %replace<br />로그 인젝션 원천 차단</div>
+              </div>
+            </div>
+
+            <!-- 핵심 구현 명세 -->
+            <div class="feature-spec-card">
+              <div class="feature-spec-head">
+                <span class="work-badge sec">OWASP · Security · Bot 방어</span>
+                <span class="work-file">TurnstileVerifier.java · LoginRateLimitFilter.java</span>
+              </div>
+              <div class="feature-spec-title">최신 웹 보안(OWASP) 3중 방어 체계 및 다중 역할 인가 제어</div>
+
+              <div class="flow-bar">
+                <span class="flow-node">로그인 POST</span>
+                <span class="flow-arr">→</span>
+                <span class="flow-node highlight">Turnstile 캡차</span>
+                <span class="flow-arr">→</span>
+                <span class="flow-node warn">5분 10회 429 차단</span>
+                <span class="flow-arr">→</span>
+                <span class="flow-node ok">CRLF 정제 로그</span>
+              </div>
+
+              <ul class="short-list">
+                <li><strong>Cloudflare Turnstile 봇 방어:</strong> Python으로 1회용 토큰 특성을 사전 검증(PoC) 후 백엔드 이식, 본사→지점 순차 로그인 거부 방지를 위해 60초 단기 캐시 적용</li>
+                <li><strong>무차별 대입(Brute-Force) 방어:</strong> <code class="k">ConcurrentHashMap</code> 기반 슬라이딩 윈도우로 동일 IP에서 5분 내 10회 이상 실패 시 <code class="k">HTTP 429</code> 즉시 차단</li>
+                <li><strong>로그 위조(CRLF Injection) 2중 방어:</strong> 코드 레벨 <code class="k">CrlfUtils.forLog()</code> 1차 정제 및 <code class="k">logback-spring.xml</code>의 <code class="k">%replace</code> 전역 2차 안전망 구축</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- 우측 브라우저 쇼케이스 (무자름 100% 원본 비율 보존) -->
+          <div class="showcase-col">
+            <!-- 1. Turnstile 캡차 로그인 화면 -->
+            <div class="browser-box">
+              <div class="browser-bar">
+                <div class="browser-circles">
+                  <div class="browser-circle r"></div>
+                  <div class="browser-circle y"></div>
+                  <div class="browser-circle g"></div>
+                </div>
+                <div class="browser-url">http://localhost:5173/branch/login (Cloudflare Turnstile 캡차 보안 로그인)</div>
+              </div>
+              <div class="browser-img-wrap">
+                <span class="zoom-hint">클릭하여 고화질 확대</span>
+                <img src="screenshots/kiosk_06_turnstile_login.png" alt="Turnstile 캡차 로그인 실제 화면" />
+              </div>
+              <div class="browser-caption">
+                실제 로그인 화면: Cloudflare Turnstile 캡차 검증 위젯 및 물리 키로거 방지 가상 키패드 구동
+              </div>
+            </div>
+
+            <!-- 2. 본사 최고관리자 계정 권한 화면 -->
+            <div class="browser-box">
+              <div class="browser-bar">
+                <div class="browser-circles">
+                  <div class="browser-circle r"></div>
+                  <div class="browser-circle y"></div>
+                  <div class="browser-circle g"></div>
+                </div>
+                <div class="browser-url">http://localhost:5173/admin/accounts (본사 최고관리자 계정 및 보안 인가)</div>
+              </div>
+              <div class="browser-img-wrap">
+                <span class="zoom-hint">클릭하여 고화질 확대</span>
+                <img src="screenshots/kiosk_05_admin_accounts.png" alt="본사 계정 권한 관리 화면" />
+              </div>
+              <div class="browser-caption">
+                본사 관리자 운영 화면: SUPER_ADMIN / BRANCH_MANAGER 역할 분리 및 계정 보안 상태 제어
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="page-footer">
+      <span>이용욱 (LEE YONG UK) · Project 01: Ice Cream Kiosk (2/2)</span>
+      <span>Page 3 / 5</span>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       PAGE 4 : PROJECT 02 - BOOK STORE (비회원 쿠키 장바구니 & 주문 결제)
+       ===================================================================== -->
+  <section class="page">
+    <div>
+      <div class="top-bar book"></div>
+      <div class="page-body">
+
+        <!-- 프로젝트 타이틀 -->
+        <div class="proj-header book">
+          <div>
+            <div class="proj-header-title">Project 02. BOOK STORE (비회원 장바구니 &amp; 주문 결제)</div>
+            <div class="proj-header-desc">쿠키(Cookie) 기반 비회원 장바구니 식별, 결제 프로세스 연동 및 파라미터 변조 방어</div>
+          </div>
+          <div class="proj-header-meta">
+            <div><strong>GitHub:</strong> <a href="https://github.com/zxcvbmn790-prog/BookStore" target="_blank" style="color: #4f46e5;">zxcvbmn790-prog/BookStore</a></div>
+            <div><strong>담당:</strong> 비회원 장바구니/주문 결제 프로세스</div>
+          </div>
+        </div>
+
+        <!-- 가로 2단 분할 레이아웃 -->
+        <div class="landscape-grid">
+          <!-- 좌측 기술 설명 -->
+          <div class="tech-col">
+            <!-- 핵심 지표 3열 -->
+            <div class="metric-row">
+              <div class="metric-card">
+                <div class="metric-val">7일 쿠키 유지</div>
+                <div class="metric-label">로그인 없이 장바구니~주문/결제<br />이어지는 비회원 구매 프로세스</div>
+              </div>
+              <div class="metric-card amber">
+                <div class="metric-val">GUEST_UUID</div>
+                <div class="metric-label">UUID 8자리 브라우저 쿠키 발급<br />회원/비회원 CRUD 단일 로직 통합</div>
+              </div>
+              <div class="metric-card emerald">
+                <div class="metric-val">마일리지 변조 차단</div>
+                <div class="metric-label">비회원 주문 요청 조작 시<br />useMileage=0 강제 서버 보정</div>
+              </div>
+            </div>
+
+            <!-- 핵심 구현 명세 -->
+            <div class="feature-spec-card">
+              <div class="feature-spec-head">
+                <span class="work-badge" style="background:#ede9fe; color:#4f46e5; border-color:#c7d2fe;">Session · Cookie · Security</span>
+                <span class="work-file" style="color:#6366f1;">CartController.java · OrderController.java</span>
+              </div>
+              <div class="feature-spec-title">비회원 고유 식별자 발급 및 체크아웃 결제/마일리지 변조 방어</div>
+
+              <div class="flow-bar">
+                <span class="flow-node">비로그인 담기</span>
+                <span class="flow-arr">→</span>
+                <span class="flow-node highlight">GUEST_UUID (7일)</span>
+                <span class="flow-arr">→</span>
+                <span class="flow-node highlight">단일 DAO 재사용</span>
+                <span class="flow-arr">→</span>
+                <span class="flow-node ok">비회원 결제 완료</span>
+              </div>
+
+              <ul class="short-list">
+                <li><strong>비회원 고유 식별자 발급 (<code class="k">getOrCreateGuestId</code>):</strong> 세션 미인증 사용자의 최초 장바구니 담기 요청 시 <code class="k">"GUEST_" + UUID(8자리)</code> 쿠키를 발급하고 <code class="k">Path="/"</code>, MaxAge 7일(<code class="k">604,800초</code>)로 브라우저에 저장</li>
+                <li><strong>회원/비회원 장바구니 CRUD 통합:</strong> 목록 조회(<code class="k">/cart/list</code>)·수량 변경(<code class="k">/cart/update</code>)·삭제(<code class="k">/cart/delete</code>)에서 회원 ID와 쿠키 비회원 ID가 동일한 DAO를 재사용하도록 설계</li>
+                <li><strong>파라미터 변조 방어:</strong> 비회원이 임의로 마일리지 차감 요청을 주입하지 못하도록 서버 체크아웃 시 <code class="k">if (isGuest || useMileage == null) useMileage = 0;</code>로 강제 보정 후 주문 생성</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- 우측 브라우저 쇼케이스 (무자름 100% 원본 비율 보존) -->
+          <div class="showcase-col">
+            <!-- 1. 비회원 장바구니 화면 -->
+            <div class="browser-box">
+              <div class="browser-bar">
+                <div class="browser-circles">
+                  <div class="browser-circle r"></div>
+                  <div class="browser-circle y"></div>
+                  <div class="browser-circle g"></div>
+                </div>
+                <div class="browser-url">http://localhost:8080/cart/list (실제 비회원 장바구니)</div>
+              </div>
+              <div class="browser-img-wrap">
+                <span class="zoom-hint">클릭하여 고화질 확대</span>
+                <img src="screenshots/bookstore_02_cart_guest.png" alt="비회원 장바구니 실제 구동 화면" />
+              </div>
+              <div class="browser-caption">
+                실제 비회원 장바구니: 비회원 식별 쿠키로 도서 2권(총 63,000원) 유지 상태 (우측 상단 비로그인 입증)
+              </div>
+            </div>
+
+            <!-- 2. 비회원 체크아웃 주문서 화면 -->
+            <div class="browser-box">
+              <div class="browser-bar">
+                <div class="browser-circles">
+                  <div class="browser-circle r"></div>
+                  <div class="browser-circle y"></div>
+                  <div class="browser-circle g"></div>
+                </div>
+                <div class="browser-url">http://localhost:8080/order/checkout (비회원 배송지 입력 및 주문서)</div>
+              </div>
+              <div class="browser-img-wrap">
+                <span class="zoom-hint">클릭하여 고화질 확대</span>
+                <img src="screenshots/bookstore_03_checkout_guest.png" alt="비회원 체크아웃 주문서 작성 화면" />
+              </div>
+              <div class="browser-caption">
+                비회원 체크아웃 화면: 수령인 배송지 작성 및 마일리지 조작 방어가 적용된 주문 프로세스
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="page-footer">
+      <span>이용욱 (LEE YONG UK) · Project 02: BOOK STORE (1/2)</span>
+      <span>Page 4 / 5</span>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       PAGE 5 : PROJECT 02 - BOOK STORE (카카오 Open API 연동 & 관리자 운영)
+       ===================================================================== -->
+  <section class="page">
+    <div>
+      <div class="top-bar book"></div>
+      <div class="page-body">
+
+        <!-- 프로젝트 타이틀 -->
+        <div class="proj-header book">
+          <div>
+            <div class="proj-header-title">Project 02. BOOK STORE (카카오 Open API &amp; 도서 관리)</div>
+            <div class="proj-header-desc">카카오 도서 검색 REST API 연동, ISBN 기반 6개 항목 비동기 자동완성 및 표지 미리보기</div>
+          </div>
+          <div class="proj-header-meta">
+            <div><strong>GitHub:</strong> <a href="https://github.com/zxcvbmn790-prog/BookStore" target="_blank" style="color: #4f46e5;">zxcvbmn790-prog/BookStore</a></div>
+            <div><strong>담당:</strong> 외부 API 연동 &amp; 관리자 폼 AJAX 자동화</div>
+          </div>
+        </div>
+
+        <!-- 가로 2단 분할 레이아웃 -->
+        <div class="landscape-grid">
+          <!-- 좌측 기술 설명 -->
+          <div class="tech-col">
+            <!-- 핵심 지표 3열 -->
+            <div class="metric-row">
+              <div class="metric-card">
+                <div class="metric-val">Kakao REST API</div>
+                <div class="metric-label">HttpURLConnection 헤더/타임아웃<br />안정적 외부 통신 및 Jackson 파싱</div>
+              </div>
+              <div class="metric-card amber">
+                <div class="metric-val">6개 항목 자동입력</div>
+                <div class="metric-label">도서명·저자·출판사·정가·표지<br />비동기 폼 자동 바인딩</div>
+              </div>
+              <div class="metric-card emerald">
+                <div class="metric-val">표지 실시간 프리뷰</div>
+                <div class="metric-label">ISBN 조회 즉시 썸네일 노출로<br />관리자 수기 오입력 원천 차단</div>
+              </div>
+            </div>
+
+            <!-- 핵심 구현 명세 -->
+            <div class="feature-spec-card">
+              <div class="feature-spec-head">
+                <span class="work-badge perf">Open API · AJAX · UX</span>
+                <span class="work-file" style="color:#059669;">KakaoBookController.java · updateform.jsp</span>
+              </div>
+              <div class="feature-spec-title">외부 도서 검색 Open API 백엔드 프록시 및 관리자 폼 비동기 자동완성</div>
+
+              <div class="flow-bar">
+                <span class="flow-node">ISBN 입력 후 조회</span>
+                <span class="flow-arr">→</span>
+                <span class="flow-node highlight">Kakao REST API (HttpURLConnection)</span>
+                <span class="flow-arr">→</span>
+                <span class="flow-node ok">6개 항목 자동완성 &amp; 표지 미리보기</span>
+              </div>
+
+              <ul class="short-list">
+                <li><strong>외부 통신 안정성 및 헤더 처리:</strong> 카카오 REST API 호출 시 <code class="k">Authorization: KakaoAK</code>, Connect/Read 타임아웃(5,000ms), UTF-8 인코딩을 적용해 네트워크 지연 예외 격리</li>
+                <li><strong>Jackson 응답 파싱 및 정제:</strong> JSON 응답의 <code class="k">documents[0]</code>에서 복수 저자 배열을 콤마 구분자 문자열로 가공하고 제목·출판사·정가·표지 URL을 정형 Map으로 프론트에 전달</li>
+                <li><strong>비동기 폼 자동 채우기 (<code class="k">fillField</code>):</strong> 페이지 새로고침 없이 도서 메타데이터를 즉시 바인딩하며, 표지 썸네일 미리보기(<code class="k">#isbnPreview</code>)를 통해 관리자 오입력 원천 방지</li>
+              </ul>
+            </div>
+
+            <!-- 핵심 강점 한 줄 요약 -->
+            <div style="background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; display: flex; align-items: center; gap: 10px;">
+              <p style="font-size: 11px; color: var(--ink-sub); line-height: 1.38;">
+                <strong>핵심 강점:</strong> DB 모델링부터 Spring REST API, 외부 Open API 연동, 보안 인가 제어까지 비즈니스 요구사항을 시원한 화면과 탄탄한 데이터로 구현하는 <strong>실전형 백엔드 엔지니어</strong>입니다.
+              </p>
+            </div>
+          </div>
+
+          <!-- 우측 브라우저 쇼케이스 (무자름 100% 원본 비율 보존) -->
+          <div class="showcase-col">
+            <!-- 1. 카카오 ISBN 자동완성 화면 -->
+            <div class="browser-box">
+              <div class="browser-bar">
+                <div class="browser-circles">
+                  <div class="browser-circle r"></div>
+                  <div class="browser-circle y"></div>
+                  <div class="browser-circle g"></div>
+                </div>
+                <div class="browser-url">http://localhost:8080/admin/insertform (카카오 Open API 도서 자동완성)</div>
+              </div>
+              <div class="browser-img-wrap">
+                <span class="zoom-hint">클릭하여 고화질 확대</span>
+                <img src="screenshots/bookstore_04_kakao_isbn_autocomplete.png" alt="카카오 ISBN 자동조회 구동 화면" />
+              </div>
+              <div class="browser-caption">
+                실제 관리자 등록 화면: ISBN 9791163032212 조회 시 도서명·정가·실제 표지 이미지 실시간 바인딩
+              </div>
+            </div>
+
+            <!-- 2. 도서 관리 화면 -->
+            <div class="browser-box">
+              <div class="browser-bar">
+                <div class="browser-circles">
+                  <div class="browser-circle r"></div>
+                  <div class="browser-circle y"></div>
+                  <div class="browser-circle g"></div>
+                </div>
+                <div class="browser-url">http://localhost:8080/admin/books (도서 할인율 및 배너 광고 관리)</div>
+              </div>
+              <div class="browser-img-wrap">
+                <span class="zoom-hint">클릭하여 고화질 확대</span>
+                <img src="screenshots/bookstore_05_admin_book_manage.png" alt="도서 할인 및 광고 관리 화면" />
+              </div>
+              <div class="browser-caption">
+                실제 관리자 운영 화면: 도서별 실시간 할인율(0~99%) 제어 및 메인 배너 광고 노출 토글
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="page-footer">
+      <span>이용욱 (LEE YONG UK) · Project 02: BOOK STORE (2/2)</span>
+      <span>Page 5 / 5</span>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       LIGHTBOX ZOOM MODAL (사진 클릭 시 고화질 원본 전체 확대 뷰어)
+       ===================================================================== -->
+  <div id="lightboxModal" class="lightbox-modal" onclick="closeLightbox(event)">
+    <div class="lightbox-content" onclick="event.stopPropagation()">
+      <button type="button" class="lightbox-close" onclick="closeLightbox(event)" aria-label="닫기">✕</button>
+      <div class="lightbox-img-wrap">
+        <img id="lightboxImg" class="lightbox-img" src="" alt="확대된 이미지" />
+      </div>
+      <div class="lightbox-caption">
+        <div id="lightboxCaptionTitle" class="lightbox-caption-text"></div>
+        <div class="lightbox-caption-hint">ESC 키 또는 배경을 누르면 닫힙니다</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function openLightbox(src, title) {
+      const modal = document.getElementById('lightboxModal');
+      const img = document.getElementById('lightboxImg');
+      const caption = document.getElementById('lightboxCaptionTitle');
+      if (!modal || !img) return;
+
+      img.src = src;
+      img.alt = title || '프로젝트 캡처 확대';
+      if (caption) caption.textContent = title || '';
+
+      modal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox(e) {
+      if (e) e.stopPropagation();
+      const modal = document.getElementById('lightboxModal');
+      if (modal) {
+        modal.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+    }
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        closeLightbox();
+      }
+    });
+
+    document.addEventListener('DOMContentLoaded', function() {
+      // 모든 브라우저 이미지 래퍼에 클릭 시 고화질 확대 이벤트 연결
+      const zoomViews = document.querySelectorAll('.browser-img-wrap');
+      zoomViews.forEach(function(wrap) {
+        const img = wrap.querySelector('img');
+        if (!img) return;
+
+        const box = wrap.closest('.browser-box') || wrap;
+        const captionEl = box ? box.querySelector('.browser-caption') : null;
+        let title = captionEl ? captionEl.textContent.trim() : (img.alt || '프로젝트 상세 화면');
+
+        wrap.addEventListener('click', function() {
+          openLightbox(img.src, title);
+        });
+      });
+    });
+  </script>
+</body>
+</html>
